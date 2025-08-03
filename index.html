@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bootstrap demo</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  </head>
+  <body class="d-flex justify-content-center mt-3">
+
+    <div class="card mt-4 p-4 w-25">
+        <h2 class="text-center text-primary">CNIC Validator</h2>
+        <label for="inputVlaue" class="form-label" >Enter CNIC</label>
+        <input type="text" class="form-control" id="inputValue" placeholder="23456-7654789-9">
+        <button onclick="Validator()" class="btn btn-primary mt-3">Result</button>
+        <div class="mt-3 text-center fw-bold" id="result"></div>
+
+    </div>
+
+    <script>
+        function Validator() {
+            let inputVlaue = document.getElementById("inputValue").value
+            let pattern =/^\d{5}-\d{7}-\d{1}$/;
+            let result = document.getElementById("result")
+
+            if (pattern.test(inputVlaue)) {
+                result.innerText = "CNIC is valid";
+                result.classList.add("text-success")
+                result.classList.remove("text-danger")
+                
+            } else {
+                result.innerText = "CNIC is Invalid";
+                result.classList.add("text-danger")
+                result.classList.remove("text-success")
+                
+            }
+            
+        }
+    </script>
+
+
+
+
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  </body>
+</html>
